@@ -54,6 +54,7 @@ No tool that only looks at a code repository can "certify" or guarantee that an 
 | **Greenfield project** (*privacy-by-design*) | **Pipeline A** | Preliminary map → legal basis → Encarregado/ATPP channel → vendors/transfers → technical controls → ROPA/RIPD/Policy |
 | **Legacy system in production** | **Pipeline B** | Reverse discovery from code → prioritized gap matrix (P0/P1/P2) → incremental retrofit |
 | **Hybrid codebase** (legacy + new features) | **Pipeline C** | Legacy diagnosis through vendors + full controls on new features |
+| **Institutional site or landing page** (no login, no online sales) | **Pipeline E** | Short map of forms and trackers → legal basis per purpose → the right cookie notice (consent or informational only) → data subject channel → privacy notice. Non-LGPD items go to [site-em-conformidade](https://github.com/guilhermeforprojeto/site-em-conformidade) |
 
 ---
 

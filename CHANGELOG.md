@@ -7,6 +7,9 @@ Versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 Revisão do ECA Digital conferida no texto da Lei nº 15.211/2025, no Decreto nº 12.880/2026 e no PDF do Guia ANPD v1.0 (out/2026).
 
+### Adicionado — Pipeline E (site institucional)
+- **`lgpd-audit`**: caminho curto para site institucional ou landing page (sem login nem venda online): mapa de formulários e rastreadores, base legal por finalidade (contato pelo Art. 7º, V, sem caixa de consentimento; marketing por consentimento em caixa própria), aviso de cookies conforme o caso (consentimento com bloqueio prévio ou só informativo), canal do titular, ROPA simplificado para ATPP (Res. 2/2022, art. 9º) e política. Itens fora da LGPD (CDC, acessibilidade, conteúdo, direitos de imagem) apontam para a skill `site-em-conformidade`.
+
 ### Corrigido
 - **`consent-ledger.ts`**: o consentimento parental era exigido para qualquer menor de 18 (`isMinor`), o que rejeitava adolescentes. Agora `subjectAgeBand` (`CHILD` | `ADOLESCENT` | `ADULT`) aplica o Art. 14, § 1º só a crianças (< 12) e exige `guardianId` identificado, conforme o Enunciado CD/ANPD nº 1/2023.
 - **`dsar-sla.ts`**: a faixa `ADOLESCENT_12_TO_15` incluía 16 anos. Foi renomeada para `ADOLESCENT_12_TO_16`, e `ADOLESCENT_16_TO_17` para `ADOLESCENT_17`. A leitura "até 16 anos inclusive" do Art. 24 está documentada.
