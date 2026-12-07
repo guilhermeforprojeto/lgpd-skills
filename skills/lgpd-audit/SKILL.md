@@ -73,6 +73,7 @@ flowchart TD
 >    - **B)** Legacy — sistema em produção precisando de diagnóstico e retrofit
 >    - **C)** Híbrido — base legada + novas features em desenvolvimento
 >    - **D)** Incidente — houve incidente de segurança com dados pessoais, preciso agir agora
+>    - **E)** Site institucional ou landing page — sem login nem venda online; só formulários, WhatsApp e rastreadores
 > 2. O controlador enquadra-se como **Agente de Tratamento de Pequeno Porte (ATPP)** na Resolução CD/ANPD nº 2/2022 (ME, EPP, startup até R$ 16M/ano ou entidade sem fins lucrativos, sem tratamento de alto risco)?
 > 3. O produto é **direcionado a menores de 18 anos ou pode ser acessado por eles**? (ex.: rede social, jogo, IA generativa, app em loja pública com cadastro aberto, e-commerce de itens proibidos a menores) — isso define se o **ECA Digital** (Lei nº 15.211/2025) se aplica, e não há dispensa de pequeno porte nele."
 
@@ -157,6 +158,48 @@ flowchart TD
 
 Execute o **Pipeline B** até `L5` para diagnosticar e organizar o legado, depois aplique as etapas técnicas do **Pipeline A** (`F5` a `F15`) cobrindo conjuntamente as novas features e os gaps prioritários.
 
+### Pipeline E — Site institucional ou landing page
+
+Para sites **sem cadastro, login, pagamento ou área do cliente**, que só apresentam a empresa e recebem contato. Rodar os 15 passos do Pipeline A num site assim gera artefato que ninguém usa; este caminho cobre o que de fato existe.
+
+**Mude para o Pipeline B** se aparecer login, venda online, dado sensível (ex.: formulário de saúde), público menor de idade ou tratamento de alto risco (Res. 2/2022, art. 4º).
+
+```text
+[S0] STATUS.md + enquadramento (ATPP vs. padrão) + pergunta sobre menores
+  ↓
+[S1] lgpd-data-mapping (versão curta) → formulários (campos e para onde vão: e-mail, CRM, planilha,
+                                         WhatsApp), rastreadores (HTML, Tag Manager e scripts carregados
+                                         por outros scripts), cookies, conteúdo de terceiros embutido
+                                         (mapa, vídeo, chat), hospedagem e registros de acesso do servidor
+  ↓
+[S2] lgpd-legal-basis              → uma linha por finalidade:
+                                      pedido de contato/orçamento = Art. 7º, V (sem caixa de consentimento);
+                                      newsletter/marketing = Art. 7º, I, caixa própria e desmarcada;
+                                      rastreadores de anúncio e analytics = consentimento em regra (Guia de
+                                      Cookies da ANPD, orientativo; legítimo interesse só com LIA)
+  ↓
+[S3] Aviso de cookies               → COM rastreador não necessário: nada carrega antes do aceite, recusar tão
+                                      fácil quanto aceitar, escolha por categoria, reabrível no rodapé,
+                                      Consent Mode iniciando "denied"; testar na aba Rede antes e depois do
+                                      aceite e conferir que as conversões continuam medidas após o aceite.
+                                      SEM rastreador: não pedir consentimento; transparência na política
+                                      (Art. 9º) e, se quiser, aviso só informativo.
+  ↓
+[S4] lgpd-dpo-encarregado          → encarregado, ou canal do titular se ATPP dispensado (Res. 2/2022, art. 11)
+  ↓
+[S5] lgpd-vendor-audit (curto)     → hospedagem, e-mail, Tag Manager/Google Ads/Meta, WhatsApp, mapa, chat;
+                                      transferência internacional só para declarar na política
+  ↓
+[S6] lgpd-ropa                     → registro simplificado se ATPP (Res. 2/2022, art. 9º)   ⏸ CHECKPOINT
+  ↓
+[S7] lgpd-privacy-policy           → política curta, fiel ao S1, linkada no rodapé e perto
+                                      de cada formulário                                    ⏸ CHECKPOINT
+  ↓
+[S8] STATUS.md + gaps.md           → publicar só sem nenhum [A CONFIRMAR] nas páginas
+```
+
+**Fora da LGPD:** dados da empresa no rodapé, termos de uso, reembolso (CDC e Decreto 7.962/2013), acessibilidade (Lei 13.146/2015, art. 63), depoimentos e promessas (CDC, art. 37) e direitos de imagem (Lei 9.610/1998) ficam com a skill [`site-em-conformidade`](https://github.com/guilhermeforprojeto/site-em-conformidade). Recomende-a ao final do S8.
+
 ### Pipeline D — Resposta Emergencial a Incidente
 
 ```text
@@ -195,7 +238,7 @@ Não avance sem confirmação explícita do usuário.
 # LGPD Privacy Engineering Status
 
 **Projeto**: {nome}
-**Cenário**: A (Greenfield) | B (Legacy) | C (Híbrido) | D (Incidente)
+**Cenário**: A (Greenfield) | B (Legacy) | C (Híbrido) | D (Incidente) | E (Site institucional)
 **Enquadramento declarativo**: {Controlador padrão | ATPP — Res. 2/2022 (sujeito a verificação de alto risco)}
 **Início**: {data}
 **Última atualização**: {data}

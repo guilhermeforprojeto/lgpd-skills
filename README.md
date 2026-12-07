@@ -62,6 +62,7 @@ Nenhuma ferramenta que analisa apenas um repositório de código pode "certifica
 | **Projeto greenfield** (*privacy-by-design*) | **Pipeline A** | Mapa preliminar → base legal → Encarregado/canal ATPP → fornecedores/transferências → controles técnicos → ROPA/RIPD/Política |
 | **Sistema legado em produção** | **Pipeline B** | Discovery reverso do código → matriz de gaps priorizada (P0/P1/P2) → retrofit incremental |
 | **Codebase híbrida** (legado + features novas) | **Pipeline C** | Diagnóstico do legado até fornecedores + controles completos nas novas features |
+| **Site institucional ou landing page** (sem login nem venda online) | **Pipeline E** | Mapa curto de formulários e rastreadores → base legal por finalidade → aviso de cookies certo para o caso (consentimento ou só informativo) → canal do titular → política. O que não é LGPD vai para [site-em-conformidade](https://github.com/guilhermeforprojeto/site-em-conformidade) |
 
 ---
 
